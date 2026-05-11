@@ -1,0 +1,7 @@
+@EndUserText.label: 'Müşteri Ziyaret Servisi'
+
+define service Z_SD_VISIT {
+  expose Z_C_Visit      as Visit;
+  expose Z_C_VisitNote  as Note;
+  expose I_Customer     as Customer;
+}

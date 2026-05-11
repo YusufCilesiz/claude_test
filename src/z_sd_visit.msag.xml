@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<abapGit version="v1.0.0" serializer="LCL_OBJECT_MSAG" serializer_version="v1.0.0">
+ <asx:abap xmlns:asx="http://www.sap.com/abapxml" version="1.0">
+  <asx:values>
+   <T100A>
+    <ARBGB>Z_SD_VISIT</ARBGB>
+    <RESPUSER>SAP</RESPUSER>
+    <LASTUSER>SAP</LASTUSER>
+    <MASTERLANG>E</MASTERLANG>
+   </T100A>
+   <T100T>
+    <SPRSL>E</SPRSL>
+    <ARBGB>Z_SD_VISIT</ARBGB>
+    <STEXT>Müşteri Ziyaret RAP Mesajları</STEXT>
+   </T100T>
+   <T100_TEXTS>
+    <T100>
+     <SPRSL>E</SPRSL>
+     <ARBGB>Z_SD_VISIT</ARBGB>
+     <MSGNR>001</MSGNR>
+     <TEXT>Customer &amp; not found</TEXT>
+    </T100>
+    <T100>
+     <SPRSL>E</SPRSL>
+     <ARBGB>Z_SD_VISIT</ARBGB>
+     <MSGNR>002</MSGNR>
+     <TEXT>Visit date cannot be in the past</TEXT>
+    </T100>
+    <T100>
+     <SPRSL>E</SPRSL>
+     <ARBGB>Z_SD_VISIT</ARBGB>
+     <MSGNR>003</MSGNR>
+     <TEXT>Outcome is required when completing a visit</TEXT>
+    </T100>
+    <T100>
+     <SPRSL>E</SPRSL>
+     <ARBGB>Z_SD_VISIT</ARBGB>
+     <MSGNR>004</MSGNR>
+     <TEXT>You are not authorized to change visit &amp;</TEXT>
+    </T100>
+    <T100>
+     <SPRSL>E</SPRSL>
+     <ARBGB>Z_SD_VISIT</ARBGB>
+     <MSGNR>005</MSGNR>
+     <TEXT>Visit has status &amp; — no action allowed</TEXT>
+    </T100>
+   </T100_TEXTS>
+  </asx:values>
+ </asx:abap>
+</abapGit>

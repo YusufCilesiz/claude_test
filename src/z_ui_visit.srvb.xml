@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<abapGit version="v1.0.0" serializer="LCL_OBJECT_SRVB" serializer_version="v1.0.0">
+ <asx:abap xmlns:asx="http://www.sap.com/abapxml" version="1.0">
+  <asx:values>
+   <SRVB>
+    <HEADER>
+     <NAME>Z_UI_VISIT</NAME>
+     <TYPE>SRVB</TYPE>
+     <DESCRIPTION>Müşteri Ziyaret UI Servisi</DESCRIPTION>
+    </HEADER>
+    <BINDING>
+     <BINDING_KEY>ODATA_V4_UI</BINDING_KEY>
+     <CATEGORY>WEB_API</CATEGORY>
+     <SERVICES>
+      <SERVICE>
+       <NAME>Z_SD_VISIT</NAME>
+       <VERSION>0001</VERSION>
+       <RELEASE_STATE>RELEASED</RELEASE_STATE>
+      </SERVICE>
+     </SERVICES>
+    </BINDING>
+   </SRVB>
+  </asx:values>
+ </asx:abap>
+</abapGit>

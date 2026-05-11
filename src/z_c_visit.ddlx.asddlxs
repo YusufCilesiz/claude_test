@@ -1,0 +1,92 @@
+@Metadata.layer: #CORE
+
+@UI: {
+  headerInfo: {
+    typeName: 'Müşteri Ziyareti',
+    typeNamePlural: 'Müşteri Ziyaretleri',
+    title: { type: #STANDARD, value: 'Subject' },
+    description: { value: 'CustomerID' }
+  },
+  presentationVariant: [{ sortOrder: [{ by: 'VisitDate', direction: #DESC }] }]
+}
+
+annotate entity Z_C_Visit with
+{
+  @UI.facet: [
+    {
+      id:            'IdGeneral',
+      purpose:       #STANDARD,
+      type:          #IDENTIFICATION_REFERENCE,
+      label:         'Genel Bilgi',
+      position:      10
+    },
+    {
+      id:            'IdNotes',
+      purpose:       #STANDARD,
+      type:          #LINEITEM_REFERENCE,
+      label:         'Notlar',
+      position:      20,
+      targetElement: '_Note'
+    }
+  ]
+
+  @UI.hidden: true
+  VisitID;
+
+  @UI: {
+    lineItem:       [{ position: 10, importance: #HIGH }],
+    identification: [{ position: 10 }],
+    selectionField: [{ position: 10 }]
+  }
+  CustomerID;
+
+  @UI: {
+    lineItem:       [{ position: 20, importance: #HIGH }],
+    identification: [{ position: 20 }],
+    selectionField: [{ position: 20 }]
+  }
+  VisitDate;
+
+  @UI: {
+    lineItem:       [{ position: 30 }],
+    identification: [{ position: 30 }],
+    selectionField: [{ position: 30 }]
+  }
+  VisitType;
+
+  @UI: {
+    lineItem:       [{ position: 40 }],
+    identification: [{ position: 40 }],
+    selectionField: [{ position: 40 }]
+  }
+  Status;
+
+  @UI: {
+    lineItem:       [{ position: 50, importance: #MEDIUM }],
+    identification: [{ position: 50 }]
+  }
+  Subject;
+
+  @UI: {
+    identification: [{ position: 60 }],
+    multiLineText:  true
+  }
+  Outcome;
+
+  @UI: {
+    lineItem:       [{ position: 70 }],
+    identification: [{ position: 70 }]
+  }
+  SalesRep;
+
+  @UI.hidden: true
+  CreatedBy;
+  @UI.hidden: true
+  CreatedAt;
+  @UI.hidden: true
+  LastChangedBy;
+  @UI.hidden: true
+  LastChangedAt;
+  @UI.hidden: true
+  LocalLastChangedAt;
+}

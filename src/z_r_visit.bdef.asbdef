@@ -1,0 +1,98 @@
+managed implementation in class zbp_r_visit unique;
+strict ( 2 );
+with draft;
+
+define behavior for Z_R_Visit alias Visit
+persistent table zsd_visit
+draft table zsd_visit_d
+etag master LocalLastChangedAt
+lock master total etag LastChangedAt
+authorization master ( instance )
+
+{
+  field ( numbering : managed, readonly ) VisitID;
+  field ( readonly ) SalesRep, CreatedBy, CreatedAt,
+                     LastChangedBy, LastChangedAt, LocalLastChangedAt;
+  field ( mandatory ) CustomerID, VisitDate, Subject, VisitType;
+
+  create;
+  update;
+  delete;
+
+  draft action Activate optimized;
+  draft action Discard;
+  draft action Edit;
+  draft action Resume;
+  draft determine action Prepare {
+    validation validateCustomer;
+    validation validateVisitDate;
+  }
+
+  association _Note { create; with draft; }
+
+  // ---- Determinations ----
+  determination setInitialValues on modify { create; }
+
+  // ---- Validations ----
+  validation validateCustomer   on save { create; field CustomerID; }
+  validation validateVisitDate  on save { create; field VisitDate; }
+  validation validateOutcome    on save { update; field Status; }
+
+  // ---- Actions ----
+  action ( features : instance ) Complete result [1] $self;
+  action ( features : instance ) Cancel   result [1] $self;
+
+  // ---- Side effects ----
+  side effects {
+    field VisitType  affects messages;
+    field VisitDate  affects messages;
+    field CustomerID affects messages;
+    action Complete  affects field Status, field Outcome, field LastChangedAt;
+    action Cancel    affects field Status, field LastChangedAt;
+  }
+
+  mapping for zsd_visit
+  {
+    VisitID             = visit_id;
+    CustomerID          = customer_id;
+    VisitDate           = visit_date;
+    VisitType           = visit_type;
+    Status              = status;
+    Subject             = subject;
+    Outcome             = outcome;
+    SalesRep            = sales_rep;
+    CreatedBy           = created_by;
+    CreatedAt           = created_at;
+    LastChangedBy       = last_changed_by;
+    LastChangedAt       = last_changed_at;
+    LocalLastChangedAt  = local_last_changed_at;
+  }
+}
+
+define behavior for Z_R_VisitNote alias Note
+persistent table zsd_visit_note
+draft table zsd_visit_note_d
+etag master LocalLastChangedAt
+lock dependent by _Visit
+authorization dependent by _Visit
+
+{
+  field ( numbering : managed, readonly ) NoteID;
+  field ( readonly ) VisitID, LastChangedAt, LocalLastChangedAt;
+  field ( mandatory ) NoteCategory, NoteText;
+
+  update;
+  delete;
+
+  association _Visit { with draft; }
+
+  mapping for zsd_visit_note
+  {
+    VisitID             = visit_id;
+    NoteID              = note_id;
+    NoteCategory        = note_category;
+    NoteText            = note_text;
+    LastChangedAt       = last_changed_at;
+    LocalLastChangedAt  = local_last_changed_at;
+  }
+}

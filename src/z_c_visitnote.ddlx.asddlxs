@@ -1,0 +1,28 @@
+@Metadata.layer: #CORE
+
+annotate entity Z_C_VisitNote with
+{
+  @UI.hidden: true
+  VisitID;
+
+  @UI.hidden: true
+  NoteID;
+
+  @UI: {
+    lineItem:       [{ position: 10, importance: #HIGH }],
+    identification: [{ position: 10 }]
+  }
+  NoteCategory;
+
+  @UI: {
+    lineItem:       [{ position: 20, importance: #HIGH }],
+    identification: [{ position: 20 }],
+    multiLineText:  true
+  }
+  NoteText;
+
+  @UI.hidden: true
+  LastChangedAt;
+  @UI.hidden: true
+  LocalLastChangedAt;
+}
